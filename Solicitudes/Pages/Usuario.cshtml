@@ -1,0 +1,56 @@
+﻿@page
+@model Solicitudes.Pages.UsuarioModel
+@{
+    ViewData["Title"] = "Usuario";
+}
+
+<h1>Solicitudes para soporte</h1>
+<h4 class="text-muted mb-4">Crea una solicitud</h4>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">@TempData["Mensaje"]</div>
+}
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Solicitud.Solicitante" class="form-label">Solicitante</label>
+        <input asp-for="Solicitud.Solicitante" class="form-control" />
+        <span asp-validation-for="Solicitud.Solicitante" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Solicitud.Correo" class="form-label">Correo electrónico</label>
+        <input asp-for="Solicitud.Correo" class="form-control" />
+        <span asp-validation-for="Solicitud.Correo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Solicitud.Titulo" class="form-label">Título</label>
+        <input asp-for="Solicitud.Titulo" class="form-control" maxlength="150" />
+        <span asp-validation-for="Solicitud.Titulo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Solicitud.Descripcion" class="form-label">Descripción</label>
+        <textarea asp-for="Solicitud.Descripcion" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Solicitud.Descripcion" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Solicitud.Prioridad" class="form-label">Prioridad</label>
+        <select asp-for="Solicitud.Prioridad" class="form-select">
+            <option value="">-- Selecciona una prioridad --</option>
+            <option value="Baja">Baja</option>
+            <option value="Media">Media</option>
+            <option value="Alta">Alta</option>
+        </select>
+        <span asp-validation-for="Solicitud.Prioridad" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Enviar solicitud</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

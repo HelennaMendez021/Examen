@@ -1,0 +1,59 @@
+﻿@page
+@model Solicitudes.Pages.AdministradorModel
+@{
+    ViewData["Title"] = "Administrador";
+}
+
+<h1>Panel de Administrador</h1>
+<p class="text-muted">Actualiza la prioridad y el estado de las solicitudes.</p>
+
+<table class="table table-bordered align-middle">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Solicitante</th>
+            <th>Título y Descripción</th>
+            <th>Fecha</th>
+            <th>Prioridad</th>
+            <th>Estado</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.ListaSolicitudes)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>
+                    @item.Solicitante<br />
+                    <small class="text-muted">@item.Correo</small>
+                </td>
+                <td>
+                    <strong>@item.Titulo</strong><br />
+                    <small>@item.Descripcion</small>
+                </td>
+                <td>@item.FechaCreacion.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>
+                    <select name="prioridad" form="form-@item.Id" class="form-select form-select-sm">
+                        <option value="Baja" selected="@(item.Prioridad == "Baja")">Baja</option>
+                        <option value="Media" selected="@(item.Prioridad == "Media")">Media</option>
+                        <option value="Alta" selected="@(item.Prioridad == "Alta")">Alta</option>
+                    </select>
+                </td>
+                <td>
+                    <select name="estado" form="form-@item.Id" class="form-select form-select-sm">
+                        <option value="Nueva" selected="@(item.Estado == "Nueva")">Nueva</option>
+                        <option value="En proceso" selected="@(item.Estado == "En proceso")">En proceso</option>
+                        <option value="Resuelta" selected="@(item.Estado == "Resuelta")">Resuelta</option>
+                    </select>
+                </td>
+                <td>
+                    <form id="form-@item.Id" method="post">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button type="submit" class="btn btn-sm btn-success">Guardar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
