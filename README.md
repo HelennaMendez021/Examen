@@ -11,7 +11,7 @@ Aplicación web hecha con ASP.NET Core Razor Pages, Entity Framework Core y SQL 
 ## Configuración local
 1. Clonar el repositorio:
    ```bash
-   git clone [https://github.com/HelennaMendez021/Examen.git](https://github.com/HelennaMendez021/Examen.git)
+   git clone https://github.com/HelennaMendez021/Examen.git
    cd Examen
    ```
 2. Abrir **SSMS** y ejecutar el script `SQL/01_CrearTabla_IngresarRegistros.sql` para crear la base de datos `Solicitudes`, la tabla `Solicitud` y los datos de prueba. El archivo `SQL/02_ConsultasSolicitud.sql` incluye las consultas de ejemplo.
