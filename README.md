@@ -12,7 +12,7 @@ Aplicación web desarrollada con ASP.NET Core Razor Pages, Entity Framework Core
 1. Clona el repositorio en tu equipo:
    ```bash
    git clone https://github.com/HelennaMendez021/Examen.git
-   cd Solicitudes
+   cd Examen
    ```
 2. Abre **SSMS** y ejecuta los scripts de la carpeta `/SQL` para crear la base de datos `Solicitudes`, la tabla `Solicitud` y los datos de prueba.
 3. Abre `Solicitudes/appsettings.json` y actualiza `DefaultConnection` con el nombre de tu servidor local:
