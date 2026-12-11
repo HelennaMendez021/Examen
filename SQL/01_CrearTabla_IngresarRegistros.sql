@@ -1,3 +1,9 @@
+IF DB_ID('Solicitudes') IS NULL
+BEGIN
+    CREATE DATABASE [Solicitudes];
+END
+GO
+
 USE [Solicitudes]
 GO
 /****** Object:  Table [dbo].[Solicitud]    Script Date: 10/12/2026 05:23:01 p. m. ******/

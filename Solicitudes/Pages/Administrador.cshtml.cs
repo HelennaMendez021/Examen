@@ -45,6 +45,11 @@ namespace Solicitudes.Pages
                 }
 
                 solicitud.Prioridad = prioridad;
+                if (solicitud.Estado == "Resuelta" && estado != "Resuelta")
+                {
+                    TempData["Error"] = "No se permite cambiar el estado de una solicitud que ya fue resuelta.";
+                    return RedirectToPage();
+                }
                 solicitud.Estado = estado;
                 await _context.SaveChangesAsync();
             }
