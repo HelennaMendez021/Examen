@@ -1,4 +1,19 @@
-﻿@page
+﻿@if (!string.IsNullOrEmpty(Model.MensajeError))
+{
+    <div class="alert alert-danger" role="alert">
+        @Model.MensajeError
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger" role="alert">
+        @TempData["Error"]
+    </div>
+}
+
+
+@page
 @model Solicitudes.Pages.AdministradorModel
 @{
     ViewData["Title"] = "Administrador";

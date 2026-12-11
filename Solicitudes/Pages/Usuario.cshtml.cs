@@ -28,14 +28,23 @@ namespace Solicitudes.Pages
                 return Page();
             }
 
+            // Valores forzados desde el servidor
             Solicitud.Estado = "Nueva";
             Solicitud.FechaCreacion = DateTime.Now;
 
-            _context.Solicitudes.Add(Solicitud);
-            await _context.SaveChangesAsync();
+            try
+            {
+                _context.Solicitudes.Add(Solicitud);
+                await _context.SaveChangesAsync();
 
-            TempData["Mensaje"] = "Tu solicitud fue enviada correctamente.";
-            return RedirectToPage();
+                TempData["Mensaje"] = "Tu solicitud fue enviada correctamente.";
+                return RedirectToPage();
+            }
+            catch (Exception)
+            {
+                ModelState.AddModelError(string.Empty, "No se pudo registrar tu solicitud en este momento. Inténtalo de nuevo más tarde.");
+                return Page();
+            }
         }
     }
 }
