@@ -28,3 +28,11 @@ GO
 --4. Buscar títulos que contengan una palabra
 SELECT * FROM Solicitud WHERE titulo LIKE '%color%';
 Go
+
+
+/*
+  5. Índice recomendado para consultas por estado y fecha:
+     Se recomienda un índice compuesto en (estado, fechaCreacion DESC), ya que permitea SQL Server 
+	 ubicar primero las solicitudes del estado buscado y devolverlas ya ordenadas
+     de la más reciente a la más antigua sin recorrer toda la tabla.
+*/
